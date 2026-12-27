@@ -63,7 +63,7 @@ app.get('/:page', (req, res, next) => {
 });
 
 app.use((_req, res) => {
-  res.status(404).sendFile(path.join(__dirname, 'index.html'));
+  res.status(404).type('text/plain').send('Not Found');
 });
 
 app.listen(PORT, HOST, () => {
